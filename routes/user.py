@@ -13,20 +13,27 @@ user = Blueprint("user",__name__)
 def profile():
     user = session.get("user_id")
     current_user = User.query.filter_by(id=user).first()
-    user_interest_ids = current_user.interests
-    saved_articles = current_user.saved_articles
 
-    latest_saved = Article.query.filter_by(id=saved_articles[-1]).first()
-        
+    user_interest_ids = current_user.interests or []
+    saved_articles = current_user.saved_articles or []
+
+    latest_saved = None
+
+    if saved_articles:
+        latest_saved = Article.query.filter_by(
+            id=saved_articles[-1]
+        ).first()
 
     interests = get_interests()
-    return render_template("user/profile.html",
-                           current_user=current_user,
-                           interests=interests,
-                           user_interest_ids=user_interest_ids,
-                           saved_count=len(saved_articles), 
-                           latest_saved=latest_saved)
 
+    return render_template(
+        "user/profile.html",
+        current_user=current_user,
+        interests=interests,
+        user_interest_ids=user_interest_ids,
+        saved_count=len(saved_articles),
+        latest_saved=latest_saved
+    )
 
 @user.route("/user/update-interests",methods=["POST"])
 def update_user_route():
