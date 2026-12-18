@@ -58,7 +58,7 @@ def home():
     current_user = User.query.filter_by(id=user).first()
     saved_articles = []
     if current_user:
-        saved_articles = current_user.saved_articles
+        saved_articles = current_user.saved_articles or []
 
     return render_template(
         "home.html",
