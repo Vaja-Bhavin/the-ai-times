@@ -10,6 +10,9 @@ Instead of browsing multiple news websites, users can explore AI-related news th
 
 ---
 
+🌐 **Website:** [The AI Times](https://the-ai-times-h8f6lgojb-vajabhavin96-9022.vercel.app/)
+---
+
 ## ✨ Features
 
 - **AI News Aggregation:** Fetches AI-related news articles using the NewsAPI.
